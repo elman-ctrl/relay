@@ -19,6 +19,7 @@ import { parseRebuildFlags, runRebuild } from "./cli/rebuild.js";
 import { handleInstallCommand } from "./cli/install.js";
 import { handleCostCommand } from "./cli/cost.js";
 import { maybePrintUpdateNudge } from "./cli/update-nudge.js";
+import { formatVersion } from "./cli/version.js";
 import { launchInteractiveCommand } from "./cli/launcher.js";
 import { createStreamActivityRenderer, isQuietMode } from "./cli/stream-activity-renderer.js";
 import { hasOnboarded, parseWelcomeFlags, runWelcome } from "./cli/welcome.js";
@@ -93,7 +94,7 @@ export async function main(): Promise<void> {
 
   if (rawCommand === "--version" || rawCommand === "-v" || rawCommand === "version") {
     const version = await readPackageVersion();
-    console.log(`rly v${version}`);
+    console.log(await formatVersion(version));
     return;
   }
 

@@ -111,6 +111,8 @@ cd relay
 rly welcome
 ```
 
+Run `rly --version` (or `rly -v`) when reporting a bug. If the installation was built from a Git checkout, it prints the commit SHA and UTC timestamp from its most recent build. Installations without build metadata still print the package version. Unbuilt source edits are not reflected in that build metadata.
+
 Prereq checks (`node >= 20`, `pnpm`, `git`; plus `cargo` if you add `--with-tui` or `--with-gui`; plus Linux Tauri system libs if you add `--with-gui` on Linux), `pnpm install && pnpm build`, links the `rly` binary on your `$PATH`, scaffolds `~/.relay/config.env.template`. Safe to re-run.
 
 - `--with-tui` also builds the Rust dashboard.

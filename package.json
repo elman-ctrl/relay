@@ -46,7 +46,7 @@
     "README.md"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json && node scripts/copy-migrations.mjs",
+    "build": "tsc -p tsconfig.build.json && node scripts/copy-migrations.mjs && node scripts/write-build-info.mjs",
     "demo": "tsx src/cli.ts",
     "demo:live": "HARNESS_LIVE=1 tsx src/cli.ts",
     "list-runs": "tsx src/cli.ts list-runs",
